@@ -1,0 +1,244 @@
+/* ==========================================================
+   PanganKoe — home.css
+   (gaya dasar ada di base.css)
+   ========================================================== */
+
+/* ---------- Hero ---------- */
+
+.hero-section-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+.hero-title {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero-title span {
+  display: block;
+  padding-bottom: 0.08em;
+  line-height: 1.15;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(5, 40, 15, 0.22));
+}
+
+.hero-title .header1 {
+  font-size: clamp(1.9rem, 2.7vw + 0.6rem, 2.9rem);
+  background-image: linear-gradient(#d0ffe8, #a7e8e3);
+}
+
+.hero-title .header2 {
+  margin-top: 0.1em;
+  font-size: clamp(2.4rem, 4.8vw + 0.6rem, 4.1rem);
+  background-image: linear-gradient(#eaff60, #d8c443);
+}
+
+.subheader1 {
+  max-width: 34rem;
+  margin-block: 1.25rem 1.9rem;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.hero-art {
+  justify-self: end;
+  width: min(100%, 520px);
+}
+
+/* satu momen masuk saat halaman dibuka */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title .header1,
+  .hero-title .header2,
+  .subheader1,
+  .hero-copy .signup-button {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-title .header2 { animation-delay: 0.12s; }
+  .subheader1 { animation-delay: 0.24s; }
+  .hero-copy .signup-button { animation-delay: 0.36s; }
+
+  .hero-art {
+    animation: pop 0.9s cubic-bezier(0.2, 0.8, 0.25, 1.1) 0.2s both;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(28px) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Kartu ---------- */
+
+.card-container-1 {
+  padding-block: 0.5rem 1rem;
+}
+
+.inside-container-1 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-height: 220px;
+  padding: 1.5rem;
+
+  border: 2px solid #fff;
+  border-radius: 20px;
+  background-image: linear-gradient(160deg, #35a136 0%, #23802f 100%);
+  box-shadow: 0 6px 0 rgba(8, 50, 20, 0.28), var(--shadow-soft);
+
+  transition: transform 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-image {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: auto;
+
+  border-radius: 50%;
+  background-color: var(--lemon);
+  color: var(--panel);
+  box-shadow: 0 4px 0 var(--lemon-shadow);
+}
+
+.card-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: #effff0;
+}
+
+/* ---------- About Us ---------- */
+
+.aboutus-container {
+  margin-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem);
+
+  border: 2px solid #fff;
+  border-radius: 24px;
+  background-color: var(--panel);
+  box-shadow: 0 6px 0 rgba(8, 50, 20, 0.28), var(--shadow-soft);
+}
+
+.aboutus-container-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.aboutus-header {
+  margin-bottom: 1rem;
+  font-size: clamp(1.8rem, 2.4vw + 1rem, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.aboutus-desc-1 {
+  max-width: 38rem;
+  margin-bottom: 1rem;
+  color: #f2fff3;
+}
+
+.aboutus-desc-1:last-child {
+  margin-bottom: 0;
+}
+
+.feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  list-style: none;
+}
+
+.feature-chips li {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--lemon);
+  color: var(--panel);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.aboutus-img {
+  justify-self: center;
+  width: 100%;
+}
+
+.aboutus-image {
+  display: block;
+  width: 100%;
+  border: 6px solid var(--cream);
+  border-radius: 20px;
+  box-shadow: 0 16px 34px rgba(5, 40, 15, 0.4);
+  transform: rotate(1.5deg);
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 900px) {
+  .hero-section-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-art {
+    justify-self: center;
+    width: min(100%, 380px);
+  }
+
+  .aboutus-container-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aboutus-img {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 560px) {
+  .inside-container-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    min-height: 180px;
+  }
+
+  .subheader1 {
+    font-size: 1rem;
+  }
+}
