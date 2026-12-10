@@ -22,8 +22,13 @@
 
         <nav class="navbar1" aria-label="Menu utama">
           <a class="a1" href="home.html" aria-current="page">Home</a>
-          <a class="a2" href="register.html">Registration</a>
-          <a class="a3" href="#about">About Us</a>
+          <a class="a2" href="beranda.php" data-auth-only hidden>Beranda</a>
+          <a class="a2" href="planner.php" data-auth-only hidden>Rencana</a>
+          <a class="a2" href="laporan-gizi.php" data-auth-only hidden>Laporan Gizi</a>
+          <a class="a2" href="chat.php" data-auth-only hidden>Chat Gizi</a>
+          <a class="a3" href="auth.php?mode=login" data-auth-anonymous>Masuk</a>
+          <a class="a4" href="auth.php?mode=register" data-auth-anonymous>Daftar</a>
+          <a class="a5" href="#about">About Us</a>
         </nav>
       </div>
     </header>
@@ -43,7 +48,7 @@
             dengan kebutuhan badan Anda.
           </p>
 
-          <a class="signup-button" href="register.html">Sign Up</a>
+          <a class="signup-button" href="auth.php?mode=register" data-auth-anonymous>Sign Up</a>
         </div>
 
         <div class="hero-art mascot-stage">
@@ -128,5 +133,6 @@
       <p class="text-footer-2">Koe</p>
       <p class="text-footer-3">All Rights Reserved</p>
     </footer>
+    <script src="auth-status.js"></script>
   </body>
 </html>

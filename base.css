@@ -152,6 +152,14 @@ img {
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
+.navbar1 [hidden] {
+  display: none;
+}
+
+.signup-button[hidden] {
+  display: none;
+}
+
 .navbar1 a:hover {
   background-color: rgba(255, 255, 255, 0.16);
   transform: translateY(-3px);

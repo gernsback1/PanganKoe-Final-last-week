@@ -2,11 +2,11 @@
 -- Target: MySQL 8.0.16+ (CHECK constraints are enforced from 8.0.16).
 -- Apply to an empty database. Persist only provider-issued payment tokens; never store card/bank credentials.
 
-CREATE DATABASE IF NOT EXISTS pangankoe
+CREATE DATABASE IF NOT EXISTS pangankoe_web
   CHARACTER SET utf8mb4
-  COLLATE utf8mb4_0900_ai_ci;
+  COLLATE utf8mb4_unicode_ci;
 
-USE pangankoe;
+USE pangankoe_web;
 
 CREATE TABLE users (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -153,14 +153,17 @@ CREATE TABLE recipes (
   servings SMALLINT UNSIGNED NOT NULL DEFAULT 1,
   prep_minutes SMALLINT UNSIGNED NULL,
   cook_minutes SMALLINT UNSIGNED NULL,
+  estimated_cost_idr INT UNSIGNED NOT NULL DEFAULT 0,
   is_premium BOOLEAN NOT NULL DEFAULT FALSE,
   is_published BOOLEAN NOT NULL DEFAULT FALSE,
   created_by_user_id BIGINT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
+  UNIQUE KEY uq_recipes_title (title),
   KEY idx_recipes_published (is_published, is_premium),
   CONSTRAINT chk_recipe_servings CHECK (servings > 0),
+  CONSTRAINT chk_recipe_estimated_cost CHECK (estimated_cost_idr >= 0),
   CONSTRAINT fk_recipes_creator
     FOREIGN KEY (created_by_user_id) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
